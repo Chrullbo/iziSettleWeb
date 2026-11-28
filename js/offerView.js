@@ -4,10 +4,14 @@
 // här och skickas i anropets innehåll (inte i adressen) till iziOfferts
 // Cloudflare Worker, som svarar med offerten och tar emot kundens beslut.
 //
-// Workern finns inte än: tills `API_BASE` är satt visar koden "demo" en
-// exempeloffert och besluten sparas bara i den här fliken.
+// Koden "demo" visar alltid en exempeloffert, och besluten sparas då bara
+// i den här fliken. Lokalt (127.0.0.1/localhost) används Workern från
+// `npm run dev` i izikit-backend/izioffert-api.
 
-const API_BASE = null; // t.ex. "https://izioffert-api.<konto>.workers.dev"
+const PRODUCTION_API = "https://izioffert-api.izikit.workers.dev";
+const API_BASE = ["127.0.0.1", "localhost"].includes(location.hostname)
+  ? "http://127.0.0.1:8787"
+  : PRODUCTION_API;
 
 const kr = new Intl.NumberFormat("sv-SE", {
   style: "currency",
@@ -66,8 +70,10 @@ const DEMO_OFFER = {
 
 const DEMO_KEY = "izioffert.demo.decision";
 
+const isDemo = (code) => code === "demo" || !API_BASE;
+
 async function loadOffer(code) {
-  if (!API_BASE) {
+  if (isDemo(code)) {
     if (code !== "demo") return { error: "not-found" };
     const saved = sessionStorage.getItem(DEMO_KEY);
     const decision = saved ? JSON.parse(saved) : null;
@@ -87,7 +93,7 @@ const DECISION_STATUS = { accept: "accepted", decline: "declined" };
 
 /** `kind` är "accept", "decline" eller "question". */
 async function sendDecision(code, kind, fields) {
-  if (!API_BASE) {
+  if (isDemo(code)) {
     const at = new Date().toISOString();
     if (kind !== "question") {
       sessionStorage.setItem(DEMO_KEY, JSON.stringify({ status: DECISION_STATUS[kind], at, ...fields }));
@@ -99,7 +105,9 @@ async function sendDecision(code, kind, fields) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ code, kind, ...fields }),
   });
-  return response.ok ? { ok: true, ...(await response.json()) } : { ok: false };
+  if (response.ok) return { ok: true, ...(await response.json()) };
+  // 409: redan besvarad eller utgången, t.ex. i en annan flik.
+  return { ok: false, conflict: response.status === 409 };
 }
 
 // ── Vyn ─────────────────────────────────────────────────────────────────────
@@ -172,7 +180,7 @@ class OfferView extends HTMLElement {
           <p><strong>${esc(c.name)}</strong> har skickat en offert till dig</p>
         </header>
 
-        ${API_BASE ? "" : `<p class="offer-demo" role="note">Exempeloffert: inget skickas till hantverkaren.</p>`}
+        ${isDemo(this.#code) ? `<p class="offer-demo" role="note">Exempeloffert: inget skickas till hantverkaren.</p>` : ""}
         ${this.#statusBanner()}
 
         <section class="offer-card offer-price">
@@ -396,6 +404,11 @@ class OfferView extends HTMLElement {
     submit.disabled = true;
     submit.textContent = "Skickar …";
     const result = await sendDecision(this.#code, kind, fields).catch(() => ({ ok: false }));
+    if (!result.ok && result.conflict) {
+      // Offerten har ändrats sedan sidan laddades: visa hur den ser ut nu.
+      await this.#load();
+      return;
+    }
     if (!result.ok) {
       submit.disabled = false;
       submit.textContent = "Försök igen";

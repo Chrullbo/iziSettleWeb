@@ -500,6 +500,13 @@ button[disabled] {
 
   position: relative;
 }
+/* iziOffert: ljus brons, läsbar mot svart. */
+.izi-gradient--bronze {
+  background: linear-gradient(135deg, #f2c79b 0%, #cd7f32 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
 .izi-gradient-pro {
   display: inline-block;
 

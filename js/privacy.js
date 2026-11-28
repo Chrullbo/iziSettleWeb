@@ -1,4 +1,4 @@
-// Integritetspolicyn för IziSettle och IziCup — en policy per app, eftersom
+// Integritetspolicyn för IziSettle, IziCup och iziOffert — en policy per app, eftersom
 // apparna hanterar data olika (IziCup har t.ex. en anonym räknare,
 // IziSettle hämtar växelkurser). Sidan väljer app och språk:
 // <privacy-policy app="izicup" language="sv">. Utan `app` visas IziSettle.
@@ -225,6 +225,105 @@ const POLICIES = {
       ],
     },
   },
+
+  izioffert: {
+    sv: {
+      heading: "Integritetspolicy",
+      effectiveDate: "Giltig från: 28 november 2026",
+      introduction:
+        'Den här integritetspolicyn förklarar hur information hanteras i iziOffert ("Appen") och på sidan där din kund ser offerten ("Offertsidan").',
+      items: [
+        {
+          title: "Dina offerter och inställningar",
+          content:
+            "Offerter, kunduppgifter, priser och dina inställningar (till exempel timpris och påslag) sparas på din enhet och i ditt privata iCloud-konto, så att de finns på alla dina Apple-enheter. Vi har ingen åtkomst till din privata iCloud-data. All data i iCloud hanteras enligt Apples integritetspolicy. Du kan när som helst stänga av iCloud för Appen i enhetens inställningar.",
+        },
+        {
+          title: "Mikrofon och taligenkänning",
+          content:
+            "När du berättar om ett jobb med rösten görs talet om till text på din enhet med Apples taligenkänning. Ljudet spelas inte in, sparas inte och skickas inte till oss. Första gången kan enheten ladda ner Apples svenska språkmodell. Appen använder bara mikrofonen medan du spelar in.",
+        },
+        {
+          title: "När du skickar en offert som länk",
+          content:
+            "För att din kund ska kunna se och svara på offerten utan Appen sparas en kopia av offerten på vår server hos Cloudflare: ditt företagsnamn och dina kontaktuppgifter, kundens namn och adress, jobbet, raderna och priserna. Kundens svar (godkänd, avböjd eller en fråga), namnet kunden skriver och tidpunkten sparas också och skickas till dig i Appen. Länken innehåller en lång slumpmässig kod som bara du och kunden har. Kopian raderas 12 månader efter att offerten skickades.",
+        },
+        {
+          title: "För dig som har fått en offert",
+          content:
+            "Det är hantverkaren som skickade offerten som ansvarar för dina personuppgifter i den. Vi lagrar dem för hantverkarens räkning och använder dem inte till något annat. Offertsidan använder inga kakor, ingen analys och ingen spårning. Koden i länken står efter tecknet # och skickas därför inte till webbplatsens server, bara till vår offerttjänst för att hämta offerten. Vill du att uppgifterna tas bort kan du kontakta hantverkaren eller oss.",
+        },
+        {
+          title: "Tredjepartstjänster",
+          content:
+            "Vi använder inte analysverktyg, reklam eller spårning, och vi säljer eller delar inte din information med någon tredje part. Utöver Apples iCloud och taligenkänning använder vi bara Cloudflare för att lagra och visa offerter som skickas som länk.",
+        },
+        {
+          title: "Datasäkerhet",
+          content:
+            "Det som sparas i iCloud skyddas av Apples säkerhetsåtgärder och din enhets inställningar. Offerter som skickas som länk lagras krypterat hos Cloudflare och kan bara öppnas med länkens kod. Den som får tag på hela länken kan se offerten, så dela den bara med kunden.",
+        },
+        {
+          title: "Ändringar av denna integritetspolicy",
+          content:
+            'Vi kan uppdatera integritetspolicyn, till exempel när Appen får nya funktioner. Den nya policyn publiceras på den här sidan och datumet "Giltig från" högst upp uppdateras.',
+        },
+        {
+          title: "Kontakta oss",
+          content:
+            "Har du frågor om integritetspolicyn, eller vill du att uppgifter tas bort, kontakta oss på support@izisettle.com.",
+        },
+      ],
+    },
+    en: {
+      heading: "Privacy Policy",
+      effectiveDate: "Effective Date: November 28, 2026",
+      introduction:
+        'This Privacy Policy explains how information is handled in iziOffert ("the App") and on the page where your customer views the quote ("the Quote Page").',
+      items: [
+        {
+          title: "Your Quotes and Settings",
+          content:
+            "Quotes, customer details, prices and your settings (such as hourly rate and markup) are stored on your device and in your private iCloud account, so they are available on all your Apple devices. We have no access to your private iCloud data. All data in iCloud is handled in accordance with Apple's Privacy Policy. You can turn off iCloud for the App in your device settings at any time.",
+        },
+        {
+          title: "Microphone and Speech Recognition",
+          content:
+            "When you describe a job by voice, your speech is turned into text on your device using Apple's speech recognition. The audio is not recorded, stored or sent to us. The first time, your device may download Apple's Swedish language model. The App only uses the microphone while you are recording.",
+        },
+        {
+          title: "When You Send a Quote as a Link",
+          content:
+            "So that your customer can view and answer the quote without the App, a copy of the quote is stored on our server at Cloudflare: your company name and contact details, the customer's name and address, the job, the lines and the prices. The customer's answer (accepted, declined or a question), the name they enter and the time are also stored and sent to you in the App. The link contains a long random code that only you and the customer have. The copy is deleted 12 months after the quote was sent.",
+        },
+        {
+          title: "If You Have Received a Quote",
+          content:
+            "The tradesperson who sent the quote is responsible for your personal data in it. We store it on their behalf and do not use it for anything else. The Quote Page uses no cookies, analytics or tracking. The code in the link comes after the # sign, so it is not sent to the website's server, only to our quote service to fetch the quote. If you want the data removed, contact the tradesperson or us.",
+        },
+        {
+          title: "Third-Party Services",
+          content:
+            "We do not use analytics, advertising or tracking, and we do not sell or share your information with any third party. Apart from Apple's iCloud and speech recognition, we only use Cloudflare to store and show quotes sent as links.",
+        },
+        {
+          title: "Data Security",
+          content:
+            "Data in iCloud is protected by Apple's security measures and your device settings. Quotes sent as links are stored encrypted at Cloudflare and can only be opened with the link's code. Anyone who gets hold of the whole link can see the quote, so only share it with the customer.",
+        },
+        {
+          title: "Changes to This Privacy Policy",
+          content:
+            'We may update this Privacy Policy, for example when the App gets new features. The new policy is published on this page and the "Effective Date" at the top is updated.',
+        },
+        {
+          title: "Contact Us",
+          content:
+            "If you have questions about this Privacy Policy, or want data removed, contact us at support@izisettle.com.",
+        },
+      ],
+    },
+  },
 };
 
 class PrivacyPolicy extends HTMLElement {
@@ -251,12 +350,15 @@ class PrivacyPolicy extends HTMLElement {
   render() {
     const t = this.getTranslations();
     const language = this.getAttribute("language") || "en";
+    // iziOffert i brons, de andra apparna i lila.
+    const gradient =
+      this.getAttribute("app") === "izioffert" ? "izi-gradient izi-gradient--bronze" : "izi-gradient";
 
     const policyItems = t.items
       .map(
         ({ title, content }, index) => `
         <section class="policy-item">
-          <h2 class="izi-gradient">${index + 1}. ${title}</h2>
+          <h2 class="${gradient}">${index + 1}. ${title}</h2>
           <p>${content}</p>
         </section>`,
       )
@@ -265,7 +367,7 @@ class PrivacyPolicy extends HTMLElement {
     this.innerHTML = `
       <article class="privacy-policy" lang="${language}" aria-labelledby="privacy-heading">
         <header>
-          <h1 id="privacy-heading" class="izi-gradient">${t.heading}</h1>
+          <h1 id="privacy-heading" class="${gradient}">${t.heading}</h1>
           <p class="effective-date">${t.effectiveDate}</p>
         </header>
 

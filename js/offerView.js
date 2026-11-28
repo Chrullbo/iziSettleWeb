@@ -64,8 +64,9 @@ const DEMO_OFFER = {
     { kind: "material", title: "Ekparkett 26,4 kvm", amount: 16600 },
     { kind: "material", title: "Underlagsmatta 24,4 kvm", amount: 1000 },
     { kind: "material", title: "Golvlist vit 21 lpm", amount: 1600 },
+    { kind: "other", title: "Servicebil 2 dagar", amount: 1100 },
   ],
-  totals: { totalInclVAT: 28200, rot: 2700, customerPays: 25500 },
+  totals: { totalInclVAT: 29300, rot: 2700, customerPays: 26600 },
   decision: null,
 };
 
@@ -283,6 +284,7 @@ class OfferView extends HTMLElement {
     return `
       ${group("labor", "Arbete")}
       ${group("material", "Material")}
+      ${group("other", "Övrigt")}
       <table class="offer-table offer-table--totals">
         <tbody>
           <tr><td>Totalt inkl. moms</td><td>${kr.format(o.totals.totalInclVAT)}</td></tr>

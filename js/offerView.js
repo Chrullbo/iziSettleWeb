@@ -18,6 +18,7 @@ const kr = new Intl.NumberFormat("sv-SE", {
   currency: "SEK",
   maximumFractionDigits: 0,
 });
+const hoursFormat = new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 1 });
 const dateFormat = new Intl.DateTimeFormat("sv-SE", { day: "numeric", month: "long", year: "numeric" });
 const dateTimeFormat = new Intl.DateTimeFormat("sv-SE", {
   day: "numeric",
@@ -58,7 +59,7 @@ const DEMO_OFFER = {
   assumptions: ["Bortforsling av gamla golvet ingår inte", "Förutsätter plant undergolv", "Rummet är tomt när vi börjar"],
   lines: [
     { kind: "labor", title: "Rivning golv 24,4 kvm", amount: 2000 },
-    { kind: "labor", title: "Parkettläggning 24,4 kvm", amount: 5400 },
+    { kind: "labor", title: "Parkettläggning 24,4 kvm", amount: 5400, hours: 9.8 },
     { kind: "labor", title: "Golvlist 19 lpm", amount: 1600 },
     { kind: "material", title: "Ekparkett 26,4 kvm", amount: 16600 },
     { kind: "material", title: "Underlagsmatta 24,4 kvm", amount: 1000 },
@@ -265,6 +266,9 @@ class OfferView extends HTMLElement {
 
   #lines() {
     const o = this.#offer;
+    // Timmar finns bara när hantverkaren valt att visa dem.
+    const hours = (line) =>
+      typeof line.hours === "number" ? ` <span class="offer-muted">· ${hoursFormat.format(line.hours)} h</span>` : "";
     const group = (kind, title) => {
       const rows = o.lines.filter((line) => line.kind === kind);
       if (!rows.length) return "";
@@ -272,7 +276,7 @@ class OfferView extends HTMLElement {
         <h3>${title}</h3>
         <table class="offer-table">
           <tbody>
-            ${rows.map((line) => `<tr><td>${esc(line.title)}</td><td>${kr.format(line.amount)}</td></tr>`).join("")}
+            ${rows.map((line) => `<tr><td>${esc(line.title)}${hours(line)}</td><td>${kr.format(line.amount)}</td></tr>`).join("")}
           </tbody>
         </table>`;
     };

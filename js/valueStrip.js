@@ -1,6 +1,18 @@
+// iziOfferts fördelar. Appen är svensk, så bara på svenska.
+const IZIOFFERT_VALUES = {
+  title: "Därför iziOffert",
+  points: [
+    "Berätta om jobbet med rösten – appen gör det till en offert.",
+    "Material, timmar och ROT-avdrag räknas ut åt dig.",
+    "Bara frågorna som påverkar priset. Resten blir tydliga antaganden.",
+    "Kunden godkänner offerten via en länk, ingen app behövs.",
+    "Dina offerter sparas i din egen iCloud.",
+  ],
+};
+
 class ValueStrip extends HTMLElement {
   static get observedAttributes() {
-    return ["language"];
+    return ["language", "izioffert"];
   }
 
   connectedCallback() {
@@ -11,7 +23,7 @@ class ValueStrip extends HTMLElement {
   }
 
   attributeChangedCallback(name, oldValue, newValue) {
-    if (name === "language" && oldValue !== newValue && this.isConnected) {
+    if (oldValue !== newValue && this.isConnected) {
       this.render();
     }
   }
@@ -51,6 +63,7 @@ class ValueStrip extends HTMLElement {
     };
 
     const language = (this.getAttribute("language") || "en").toLowerCase();
+    if (this.hasAttribute("izioffert")) return IZIOFFERT_VALUES;
     return translations[language] || translations.en;
   }
 
@@ -67,7 +80,7 @@ class ValueStrip extends HTMLElement {
       .join("");
 
     this.innerHTML = `
-      <section class="value-strip brand-gradient" lang="${language}" aria-labelledby="value-strip-title">
+      <section class="value-strip brand-gradient${this.hasAttribute("izioffert") ? " brand-gradient--bronze" : ""}" lang="${language}" aria-labelledby="value-strip-title">
         <div class="value-strip__inner">
           <h2 id="value-strip-title">${title}</h2>
           <div class="value-strip__points">

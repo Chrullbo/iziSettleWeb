@@ -1,6 +1,44 @@
+// iziOfferts frågor. Appen är svensk (ROT, svenska villkor), så bara på
+// svenska.
+const IZIOFFERT_FAQ = {
+  heading: "Vanliga frågor",
+  items: [
+    {
+      question: "Vad är iziOffert?",
+      answer:
+        "En app för hantverkare som gör offerter åt dig. Du berättar om jobbet med rösten, skriver eller klistrar in kundens mejl, och appen räknar fram material, timmar och ROT-avdrag.",
+    },
+    {
+      question: "Vilka jobb fungerar appen för?",
+      answer:
+        "Till att börja med golv, lister, dörrar, altan och kök. Våtrum, el och VVS kräver behörighet och ingår inte i första versionen.",
+    },
+    {
+      question: "Räknar appen ut ROT-avdraget?",
+      answer:
+        "Ja. Arbete och material hålls isär, så att kunden ser priset efter ROT-avdrag direkt i offerten.",
+    },
+    {
+      question: "Behöver min kund appen?",
+      answer:
+        "Nej. Kunden får en länk, ser offerten i webbläsaren och godkänner eller avböjer den där.",
+    },
+    {
+      question: "Var sparas mina offerter?",
+      answer:
+        "I din egen iCloud, så att de finns på alla dina Apple-enheter. Det du säger görs om till text i telefonen.",
+    },
+    {
+      question: "När kommer appen?",
+      answer:
+        "iziOffert är under utveckling. Skriv till oss nedan om du vill testa den när den är redo.",
+    },
+  ],
+};
+
 class Faq extends HTMLElement {
   static get observedAttributes() {
-    return ["language", "izicup"];
+    return ["language", "izicup", "izioffert"];
   }
 
   get iziCup() {
@@ -9,6 +47,10 @@ class Faq extends HTMLElement {
 
   set iziCup(value) {
     this.toggleAttribute("izicup", Boolean(value));
+  }
+
+  get iziOffert() {
+    return this.hasAttribute("izioffert");
   }
 
   connectedCallback() {
@@ -58,7 +100,7 @@ class Faq extends HTMLElement {
         items: [
           {
             question: "Hur kommer jag igång?",
-            answer: `Ladda ner appen från App Store och skapa en profil för att komma igång. ${this.iziCup ? "Skapa en uppgörelse och lägg till utgifter, och bjud sedan in dina vänner via iMessage eller Airdrop för att gå med i uppgörelsen." : "Välj en turnering och bjud sedan in dina vänner via iMessage eller Airdrop för att kunna delta."}`,
+            answer: `Ladda ner appen från App Store och skapa en profil för att komma igång. ${this.iziCup ? "Välj en turnering och bjud sedan in dina vänner via iMessage eller Airdrop för att kunna delta." : "Skapa en uppgörelse och lägg till utgifter, och bjud sedan in dina vänner via iMessage eller Airdrop för att gå med i uppgörelsen."}`,
           },
           {
             question: "Använder appen iCloud?",
@@ -115,6 +157,7 @@ class Faq extends HTMLElement {
     };
 
     const language = this.getAttribute("language") || "en";
+    if (this.iziOffert) return IZIOFFERT_FAQ;
     return translations[language] || translations.en;
   }
 

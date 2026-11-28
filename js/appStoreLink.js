@@ -1,6 +1,6 @@
 class AppStoreLink extends HTMLElement {
   static get observedAttributes() {
-    return ["language", "izicup"];
+    return ["language", "izicup", "izioffert"];
   }
 
   get iziCup() {
@@ -9,6 +9,12 @@ class AppStoreLink extends HTMLElement {
 
   set iziCup(value) {
     this.toggleAttribute("izicup", Boolean(value));
+  }
+
+  // iziOffert finns inte på App Store än: märket visar "kommer snart" och
+  // ingen länk.
+  get iziOffert() {
+    return this.hasAttribute("izioffert");
   }
 
   connectedCallback() {
@@ -26,12 +32,15 @@ class AppStoreLink extends HTMLElement {
     const translations = {
       en: {
         available: "Only available on iPhone",
+        comingSoon: "Coming soon to iPhone",
       },
       sv: {
         available: "Endast tillgänglig på iPhone",
+        comingSoon: "Kommer snart till iPhone",
       },
       de: {
         available: "Nur auf dem iPhone verfügbar",
+        comingSoon: "Bald für das iPhone",
       },
     };
 
@@ -41,6 +50,17 @@ class AppStoreLink extends HTMLElement {
 
   render() {
     const t = this.getTranslations();
+
+    if (this.iziOffert) {
+      this.innerHTML = `
+          <section class="app-store-section" aria-label="App Store">
+            <div class="badge-row">
+                <span class="iphone-badge" role="status">${t.comingSoon}</span>
+            </div>
+          </section>
+      `;
+      return;
+    }
 
     this.innerHTML = `
           <section class="app-store-section" aria-label="App Store link">

@@ -465,6 +465,11 @@ button[disabled] {
   filter: saturate(1.1);
 }
 
+/* iziOffert: brons, mörkt nog för vit text (minst 4,5:1). */
+.brand-gradient--bronze {
+  background: linear-gradient(135deg, #4f2c14 0%, #8f5b2c 100%);
+}
+
 .brand-gradient::before {
   content: "";
   position: absolute;

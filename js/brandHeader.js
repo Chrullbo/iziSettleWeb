@@ -1,6 +1,21 @@
+const BRANDS = {
+  izisettle: {
+    image: "../images/izisettle_header.svg",
+    alt: "iziSettle - settle your expenses easy",
+  },
+  izicup: {
+    image: "../images/izicup_header.svg",
+    alt: "iziCup - predict matches easy",
+  },
+  izioffert: {
+    image: "../images/izioffert_header.svg",
+    alt: "iziOffert - create quotes easy",
+  },
+};
+
 class BrandHeader extends HTMLElement {
   static get observedAttributes() {
-    return ["izicup"];
+    return ["izicup", "izioffert"];
   }
 
   connectedCallback() {
@@ -13,17 +28,14 @@ class BrandHeader extends HTMLElement {
     }
   }
 
+  get app() {
+    if (this.hasAttribute("izioffert")) return "izioffert";
+    if (this.hasAttribute("izicup")) return "izicup";
+    return "izisettle";
+  }
+
   render() {
-    const isIziCup = this.hasAttribute("izicup");
-    const brand = isIziCup
-      ? {
-          image: "../images/izicup_header.svg",
-          alt: "iziCup - predict matches easy",
-        }
-      : {
-          image: "../images/izisettle_header.svg",
-          alt: "iziSettle - settle your expenses easy",
-        };
+    const brand = BRANDS[this.app];
     const section = document.createElement("section");
     section.className = "brand-header";
 
